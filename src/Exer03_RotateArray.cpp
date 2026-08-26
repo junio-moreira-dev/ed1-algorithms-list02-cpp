@@ -4,19 +4,42 @@
 
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
 class Solution {
 public:
-    // TODO: Rotate vector nums to the right by k steps in-place
     void rotate(vector<int>& nums, int k) {
-        // Implementation goes here
+        int n = nums.size();
+        if (n <= 1) return;
+        k = k % n;
+        if (k == 0) return;
+
+        reverse(nums.begin(), nums.end());
+        reverse(nums.begin(), nums.begin() + k);
+        reverse(nums.begin() + k, nums.end());
     }
 };
 
+void printVector(const vector<int>& v) {
+    for (size_t i = 0; i < v.size(); i++) {
+        cout << v[i] << (i + 1 == v.size() ? '\n' : ' ');
+    }
+}
+
 int main() {
-    // TODO: Instantiate Solution and test with sample vectors and k values
+    Solution solver;
+
+    vector<int> v1 = {1, 2, 3, 4, 5, 6, 7};
+    solver.rotate(v1, 3);
+    cout << "Test 1: ";
+    printVector(v1);
+
+    vector<int> v2 = {-1, -100, 3, 99};
+    solver.rotate(v2, 2);
+    cout << "Test 2: ";
+    printVector(v2);
 
     return 0;
 }
