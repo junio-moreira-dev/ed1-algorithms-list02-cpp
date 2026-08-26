@@ -9,15 +9,12 @@ using namespace std;
 
 #define FAST_IO ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-vector<int> runningSum(const vector<int>& nums) {
+vector<int> runningSum(vector<int>& nums) {
     int n = nums.size();
-    if (n == 0) return {};
-    vector<int> prefix(n);
-    prefix[0] = nums[0];
     for (int i = 1; i < n; i++) {
-        prefix[i] = prefix[i - 1] + nums[i];
+        nums[i] += nums[i - 1];
     }
-    return prefix;
+    return nums;
 }
 
 int main() {
