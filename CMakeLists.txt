@@ -10,9 +10,9 @@ set(CMAKE_CXX_STANDARD 20)
 #        src/Exer04_ProductExceptSelf.cpp)
 
 # Cada arquivo .cpp com sua própria função main ganha seu próprio executável independente:
-add_executable(Exer01_PrefixSum src/Exer01_PrefixSum.cpp)
+add_executable(Exer01_PrefixSum src/Exer01_RunningSum.cpp)
 add_executable(Exer02_MaxProfit src/Exer02_MaxProfit.cpp)
-add_executable(Exer03_RotateRight src/Exer03_RotateRight.cpp)
+add_executable(Exer03_RotateRight src/Exer03_RotateArray.cpp)
 add_executable(Exer04_ProductExceptSelf src/Exer04_ProductExceptSelf.cpp)
 
 # Se ainda mantiver um main.cpp na raiz, declare-o aqui (ou pode apagá-lo se não for usar):
