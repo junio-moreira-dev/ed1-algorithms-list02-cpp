@@ -5,7 +5,6 @@
 
 #include <iostream>
 #include <vector>
-#include <algorithm>
 
 using namespace std;
 
@@ -20,16 +19,22 @@ void printVector(const vector<int>& v) {
 }
 
 // 1. PURE LOGIC
-// Rotates the vector nums to the right by k steps in O(N) time and O(1) extra space
+// Rotates the vector nums to the right by k steps using a temporary array and modular indexing
 void rotate(vector<int>& nums, int k) {
     int n = nums.size();
     if (n <= 1) return;
+
     k = k % n;
     if (k == 0) return;
 
-    reverse(nums.begin(), nums.end());
-    reverse(nums.begin(), nums.begin() + k);
-    reverse(nums.begin() + k, nums.end());
+    vector<int> rotated(n);
+
+    for (int i = 0; i < n; i++) {
+        int newIndex = (i + k) % n;
+        rotated[newIndex] = nums[i];
+    }
+
+    nums = rotated;
 }
 
 // 2. ONLINE JUDGE ADAPTER
