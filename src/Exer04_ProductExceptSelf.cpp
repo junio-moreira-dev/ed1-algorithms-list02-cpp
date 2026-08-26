@@ -9,16 +9,41 @@ using namespace std;
 
 #define FAST_IO ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-// TODO: Return array answer where answer[i] equals the product of all elements except nums[i] without division
 vector<int> productExceptSelf(const vector<int>& nums) {
-    // Implementation goes here
-    return {};
+    int n = nums.size();
+    vector<int> answer(n, 1);
+
+    int leftProduct = 1;
+    for (int i = 0; i < n; i++) {
+        answer[i] = leftProduct;
+        leftProduct *= nums[i];
+    }
+
+    int rightProduct = 1;
+    for (int i = n - 1; i >= 0; i--) {
+        answer[i] *= rightProduct;
+        rightProduct *= nums[i];
+    }
+
+    return answer;
 }
 
 int main() {
     FAST_IO;
 
-    // TODO: Read N, read array, call productExceptSelf, and print resulting array
+    int n;
+    while (cin >> n) {
+        vector<int> nums(n);
+        for (int i = 0; i < n; i++) {
+            cin >> nums[i];
+        }
+
+        vector<int> ans = productExceptSelf(nums);
+
+        for (int i = 0; i < n; i++) {
+            cout << ans[i] << (i + 1 == n ? '\n' : ' ');
+        }
+    }
 
     return 0;
 }

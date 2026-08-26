@@ -9,16 +9,32 @@ using namespace std;
 
 #define FAST_IO ios_base::sync_with_stdio(false); cin.tie(NULL);
 
-// TODO: Return the running sum of the array where runningSum[i] = sum(nums[0]...nums[i])
 vector<int> runningSum(const vector<int>& nums) {
-    // Implementation goes here
-    return {};
+    int n = nums.size();
+    if (n == 0) return {};
+    vector<int> prefix(n);
+    prefix[0] = nums[0];
+    for (int i = 1; i < n; i++) {
+        prefix[i] = prefix[i - 1] + nums[i];
+    }
+    return prefix;
 }
 
 int main() {
     FAST_IO;
 
-    // TODO: Read N, read array, call runningSum, and print elements separated by space
+    int n;
+    while (cin >> n) {
+        vector<int> nums(n);
+        for (int i = 0; i < n; i++) {
+            cin >> nums[i];
+        }
+
+        vector<int> ans = runningSum(nums);
+        for (int i = 0; i < n; i++) {
+            cout << ans[i] << (i + 1 == n ? '\n' : ' ');
+        }
+    }
 
     return 0;
 }
