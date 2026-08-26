@@ -7,10 +7,17 @@
 
 using namespace std;
 
-#define FAST_IO ios_base::sync_with_stdio(false); cin.tie(NULL);
+class Solution {
+public:
+    // TODO: Return the running sum where runningSum[i] = sum(nums[0]...nums[i])
+    vector<int> runningSum(const vector<int>& nums) {
+        // Implementation goes here
+        return {};
+    }
+};
 
 int main() {
-    FAST_IO;
+    // TODO: Instantiate Solution and test with sample vectors
 
     return 0;
 }

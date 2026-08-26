@@ -7,10 +7,17 @@
 
 using namespace std;
 
-#define FAST_IO ios_base::sync_with_stdio(false); cin.tie(NULL);
+class Solution {
+public:
+    // TODO: Return answer array where answer[i] is product of all elements except nums[i]
+    vector<int> productExceptSelf(const vector<int>& nums) {
+        // Implementation goes here
+        return {};
+    }
+};
 
 int main() {
-    FAST_IO;
+    // TODO: Instantiate Solution and test with sample vectors
 
     return 0;
 }

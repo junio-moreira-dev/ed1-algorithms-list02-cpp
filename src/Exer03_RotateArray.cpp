@@ -7,10 +7,16 @@
 
 using namespace std;
 
-#define FAST_IO ios_base::sync_with_stdio(false); cin.tie(NULL);
+class Solution {
+public:
+    // TODO: Rotate vector nums to the right by k steps in-place
+    void rotate(vector<int>& nums, int k) {
+        // Implementation goes here
+    }
+};
 
 int main() {
-    FAST_IO;
+    // TODO: Instantiate Solution and test with sample vectors and k values
 
     return 0;
 }

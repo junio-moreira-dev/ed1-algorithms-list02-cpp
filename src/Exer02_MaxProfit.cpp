@@ -7,10 +7,17 @@
 
 using namespace std;
 
-#define FAST_IO ios_base::sync_with_stdio(false); cin.tie(NULL);
+class Solution {
+public:
+    // TODO: Return the maximum profit achievable from buying on one day and selling in the future
+    int maxProfit(const vector<int>& prices) {
+        // Implementation goes here
+        return 0;
+    }
+};
 
 int main() {
-    FAST_IO;
+    // TODO: Instantiate Solution and test with sample price vectors
 
     return 0;
 }
