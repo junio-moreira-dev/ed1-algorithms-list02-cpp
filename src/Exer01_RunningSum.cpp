@@ -18,17 +18,14 @@ void printVector(const vector<int>& v) {
     cout << "\n";
 }
 
-// 1. PURE LOGIC
-// Returns the running sum of the array where runningSum[i] = sum(nums[0]...nums[i])
-vector<int> runningSum(const vector<int>& nums) {
+// 1. PURE LOGIC (In-place O(1) Auxiliary Space)
+// Modifies nums so that runningSum[i] = sum(nums[0]...nums[i])
+vector<int> runningSum(vector<int>& nums) {
     int n = nums.size();
-    if (n == 0) return {};
-    vector<int> prefix(n);
-    prefix[0] = nums[0];
     for (int i = 1; i < n; i++) {
-        prefix[i] = prefix[i - 1] + nums[i];
+        nums[i] += nums[i - 1];
     }
-    return prefix;
+    return nums;
 }
 
 // 2. ONLINE JUDGE ADAPTER
@@ -53,7 +50,6 @@ void runLocalTests() {
     vector<int> exp1 = {1, 3, 6, 10};
     vector<int> res1 = runningSum(nums1);
     cout << "Case 1:\n";
-    cout << "  Input:    "; printVector(nums1);
     cout << "  Expected: "; printVector(exp1);
     cout << "  Actual:   "; printVector(res1);
     cout << "  Status:   " << (res1 == exp1 ? "[PASSED]" : "[FAILED]") << "\n\n";
@@ -63,7 +59,6 @@ void runLocalTests() {
     vector<int> exp2 = {1, 2, 3, 4, 5};
     vector<int> res2 = runningSum(nums2);
     cout << "Case 2:\n";
-    cout << "  Input:    "; printVector(nums2);
     cout << "  Expected: "; printVector(exp2);
     cout << "  Actual:   "; printVector(res2);
     cout << "  Status:   " << (res2 == exp2 ? "[PASSED]" : "[FAILED]") << "\n";
